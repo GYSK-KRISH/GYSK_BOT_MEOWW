@@ -1,0 +1,42 @@
+
+name: Deploy Himow to Hack Club Nest
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: himow-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to Nest
+        uses: appleboy/ssh-action@v1.2.0
+
+        with:
+          host: ${{ secrets.NEST_HOST }}
+          username: ${{ secrets.NEST_USER }}
+          key: ${{ secrets.NEST_SSH_KEY }}
+          script: |
+            set -e
+
+            cd /root/Himow
+
+            echo "Pulling latest GitHub code..."
+            git pull --ff-only origin main
+
+            echo "Installing requirements..."
+            /root/Himow/venv/bin/pip install -r requirements.txt
+
+            echo "Restarting Himow..."
+            tmux kill-session -t himow || true
+
+            tmux new-session -d -s himow \
+              "cd /root/Himow && /root/Himow/venv/bin/python bot.py"
+
+            echo "Himow successfully deployed!"
