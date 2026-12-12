@@ -16,7 +16,7 @@ HELP_ID = "C0CKR2D2M6D"
 MAIN_CHANNEL_ID = "C0CJYJLNJJU"
 BULLETIN_ID = "C0CKT7C6NTW"
 GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo"]
-MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww",]
+MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww"]
 # "good morning","good afternoon", "good evening" ,"gn","gnnn","gnn","good night","gmm","gmmm"]
 HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
 BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf"]
