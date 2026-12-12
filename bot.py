@@ -1,7 +1,6 @@
 import os
 import random 
 from dotenv import load_dotenv
-from concurrent.futures import thread
 from slack_bolt import App
 from slack_bolt.adapter.socket_mode import SocketModeHandler
 
