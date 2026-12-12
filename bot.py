@@ -13,8 +13,9 @@ app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 
 ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7"]
 HELP_ID = "C0CKR2D2M6D"
+CANVA_ID = ""
 GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo"]
-MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww",]
+# MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww",]
 # "good morning","good afternoon", "good evening" ,"gn","gnnn","gnn","good night","gmm","gmmm"]
 HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
 BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf"]
@@ -44,7 +45,7 @@ def on_message(event, say):
     # Mention
     if any(f"<@{uid}>" in text for uid in ID):
         say(
-            text=f"MEOWWW :cat-heart: <@{user}>",
+            text=f"I will be here with in min wait for some <@{user}>",
             thread_ts=thread
         )
         return
@@ -57,6 +58,15 @@ def on_message(event, say):
         )
         return
 
+    #help
+    if any(word in lcase for word in HELP_WORDS):
+        say(
+            text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in <#{HELP_ID}> if not need any help then you can cat meowww :cat-heart: ",
+            thread_ts=thread
+        )
+        return
+
+        
     # Meow
     if clean_text in MEOW_WORDS:
         say(
@@ -79,7 +89,7 @@ def welcome_new_member(event, say):
         return
 
     say(
-        text=(f"MEOWWW :cat-heart: everyone, welcome  <@{user}> to hackmalayas! :cat-heart:"
+        text=(f"MEOWWW :cat-heart: everyone, welcome  <@{user}> to hackmalayas! :cat-heart: "
         ),
         channel=channel
     )
