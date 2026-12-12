@@ -13,73 +13,61 @@ app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 
 ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7"]
 HELP_ID = "C0CKR2D2M6D"
-GREETING_WORDS = ["hi", "hello", "hey", "hii", "heyy","hiii", "helloo",] #"hi everyone","eloo","eloooo","elooo","elloo","elloooo","ellooo","hello everyone"]
-MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww",]# "good morning","good afternoon", "good evening" ,"gn","gnnn","gnn","good night","gmm","gmmm"]
+GREETING_WORDS = ["hi", "hello", "hey", "hii", "heyy","hiii", "helloo","hi everyone","eloo","eloooo","elooo","elloo","elloooo","ellooo"]
+MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww",]
+# "good morning","good afternoon", "good evening" ,"gn","gnnn","gnn","good night","gmm","gmmm"]
 HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
 BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf"]
 
 #mention 
 @app.event("message")
 def on_message(event, say):
+
     if event.get("bot_id") or event.get("subtype"):
-        return 
+        return
 
     text = event.get("text", "")
-    lcase = text.lower()
+    lcase = text.lower().strip()
+    clean_text = re.sub(r"[^\w\s]", "", lcase).strip()
+
     user = event.get("user")
     thread = event.get("thread_ts") or event.get("ts")
 
-    #ping 
-    for uid in ID:
-        if f"<@{uid}>" in text:
-            say(
-                text=f"MEOWWW :cat-heart: <@{user}> ",
-                thread_ts=thread
-            )
-            return
-        
-    #hello
-    if any(word in lcase for word in GREETING_WORDS):
-        say(
-            text=f"MEOWWW :cat-heart: Hello <@{user}>! hello to hackmalayas",
-            thread_ts=thread
-        )
-        return
-
-    #meow
-    if any(word in lcase for word in MEOW_WORDS):
-        say(
-            text=f"MEOWWW :cat-heart:",
-            thread_ts=thread
-        )
-        return
-
-    #hello
-    if lcase.strip("!.,?") in GREETING_WORDS:
-        say(
-            text=f"MEOWWW :cat-heart: Hello <@{user}>!",
-            thread_ts=thread
-        )
-        return
-    
-    #help
-    if any(word in lcase for word in HELP_WORDS):
-        say(
-            text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in <#{HELP_ID}> if not need any help then you can cat meowww :cat-heart: ",
-            thread_ts=thread
-        )
-        return
-
-    #bad
-    if any(word in lcase.split() for word in BAD_WORDS):
+    # Bad words
+    if any(word in clean_text.split() for word in BAD_WORDS):
         say(
             text=f"MEOWWW! Hey <@{user}>, don't use bad words in this channel! Be nice or the cat will be angry! :cat-gun:",
             thread_ts=thread
         )
         return
 
+    # Mention
+    if any(f"<@{uid}>" in text for uid in ID):
+        say(
+            text=f"MEOWWW :cat-heart: <@{user}>",
+            thread_ts=thread
+        )
+        return
 
-'''
+    # Greeting
+    if clean_text in GREETING_WORDS:
+        say(
+            text=f"MEOWWW :cat-heart: Hello <@{user}>! Welcome to hackmalayas! ",
+            thread_ts=thread
+        )
+        return
+
+    # Meow
+    if clean_text in MEOW_WORDS:
+        say(
+            text=f"MEOWWW :cat-heart:  <@{user}> ",
+            thread_ts=thread
+        )
+        return
+    return
+
+
+
 # Welcome new members
 @app.event("member_joined_channel")
 def welcome_new_member(event, say):
@@ -95,7 +83,7 @@ def welcome_new_member(event, say):
         ),
         channel=channel
     )
-'''
+
 
 
 if __name__ == "__main__":
