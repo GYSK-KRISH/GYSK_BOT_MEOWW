@@ -1,4 +1,5 @@
 import os
+import random 
 from dotenv import load_dotenv
 from concurrent.futures import thread
 from slack_bolt import App
@@ -13,8 +14,8 @@ app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7"]
 GREETING_WORDS = ["hi", "hello", "hey", "hii", "heyy","hiii", "helloo", "hi everyone","eloo","eloooo","elooo","hello everyone", "good morning","good afternoon", "good evening" ,"gn","gn","good night","gmmm","gmm"]
 MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww",]
-HELP_WORDS = ["help", "help me", "need help", "anyone help", "support"]
-
+HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
+BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole"]
 
 #mention 
 @app.event("message")
@@ -31,7 +32,7 @@ def on_message(event, say):
     for uid in ID:
         if f"<@{uid}>" in text:
             say(
-                text=f"MEOWWW :cat-heart: <@{user}>",
+                text=f"MEOWWW :cat-heart: <@{user}> any he",
                 thread_ts=thread
             )
             return
@@ -64,6 +65,14 @@ def on_message(event, say):
     if any(word in lcase for word in HELP_WORDS):
         say(
             text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in #hackmalayas-help if not need any help then you can cat meowww :cat-heart: ",
+            thread_ts=thread
+        )
+        return
+
+    #bad
+    if any(word in lcase.split() for word in BAD_WORDS):
+        say(
+            text=f"MEOWWW! Hey <@{user}>, don't use bad words in this channel! Be nice or the cat will be angry! :cat-gun:",
             thread_ts=thread
         )
         return
