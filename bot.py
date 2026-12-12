@@ -10,31 +10,13 @@ load_dotenv()
 
 app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 
-ID = ["U0A8AA05GMC",
-]
-
-
-
-GREETING_WORDS = [
-    "hi", "hello", "hey", "hii", "heyy","hiii", "helloo", "hi everyone","eloo","eloooo","elooo","hello everyone", "good morning","good afternoon", "good evening" ,
-    "gn","gn","good night","meow", "meowww","gmmm","gmm"
-]
-
-MEOW_WORDS = [
-    "meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:"
-]
-
-HELP_WORDS = [
-    "help", "help me", "need help", "anyone help", "support"
-]
+ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7"]
+GREETING_WORDS = ["hi", "hello", "hey", "hii", "heyy","hiii", "helloo", "hi everyone","eloo","eloooo","elooo","hello everyone", "good morning","good afternoon", "good evening" ,"gn","gn","good night","meow", "meowww","gmmm","gmm"]
+MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww",]
+HELP_WORDS = ["help", "help me", "need help", "anyone help", "support"]
 
 
 #mention 
-'''
-'''
-
-
-
 @app.event("message")
 def on_message(event, say):
     if event.get("bot_id") or event.get("subtype"):
@@ -53,11 +35,11 @@ def on_message(event, say):
                 thread_ts=thread
             )
             return
-
-    #help
-    if any(word in lcase for word in HELP_WORDS):
+        
+    #hello
+    if any(word in lcase for word in GREETING_WORDS):
         say(
-            text=f"MEOWWW :cat-heart: <@{user}> Need help? Ask in <#hackmalayas-help>! if not so you cat meowww :cat-heart: ",
+            text=f"MEOWWW :cat-heart: Hello <@{user}>! hello to hackmalayas",
             thread_ts=thread
         )
         return
@@ -65,7 +47,7 @@ def on_message(event, say):
     #meow
     if any(word in lcase for word in MEOW_WORDS):
         say(
-            text=f"MEOWWW :cat-heart: <@{user}>",
+            text=f"MEOWWW :cat-heart:",
             thread_ts=thread
         )
         return
@@ -74,6 +56,14 @@ def on_message(event, say):
     if any(word in lcase for word in GREETING_WORDS):
         say(
             text=f"MEOWWW :cat-heart: Hello <@{user}>!",
+            thread_ts=thread
+        )
+        return
+    
+    #help
+    if any(word in lcase for word in HELP_WORDS):
+        say(
+            text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in <#hackmalayas-help>! if not need any help then you can cat meowww :cat-heart: ",
             thread_ts=thread
         )
         return
