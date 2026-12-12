@@ -11,14 +11,26 @@ load_dotenv()
 
 app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 
-ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7"]
+ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7","U0C5YJG8XM4"]
 HELP_ID = "C0CKR2D2M6D"
-CANVA_ID = ""
+MAIN_CHANNEL_ID = "C0CJYJLNJJU"
+BULLETIN_ID = "C0CKT7C6NTW"
 GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo"]
-# MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww",]
+MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww",]
 # "good morning","good afternoon", "good evening" ,"gn","gnnn","gnn","good night","gmm","gmmm"]
 HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
 BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf"]
+THREAD_REPLY_COUNT = {}
+
+def reply_limit(user, thread):
+    key= (user, thread)
+
+    count = THREAD_REPLY_COUNT.get(key, 0)
+    if count >= 10:
+        return False
+    THREAD_REPLY_COUNT[key] = count + 1
+    return True
+
 
 #mention 
 @app.event("message")
@@ -33,6 +45,10 @@ def on_message(event, say):
 
     user = event.get("user")
     thread = event.get("thread_ts") or event.get("ts")
+
+    if not reply_limit(user, thread):
+        return
+
 
     # Bad words
     if any(word in clean_text.split() for word in BAD_WORDS):
@@ -89,7 +105,7 @@ def welcome_new_member(event, say):
         return
 
     say(
-        text=(f"MEOWWW :cat-heart: everyone, welcome  <@{user}> to hackmalayas! :cat-heart: "
+        text=(f"MEOWWW :cat-heart: everyone, welcome  <@{user}> to hackmalayas! :cat-heart: if you have any doubts or need help, feel free to ask in <#{HELP_ID}>. Let's make this community awesome! :cat-heart: "
         ),
         channel=channel
     )
