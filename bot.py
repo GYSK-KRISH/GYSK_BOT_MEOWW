@@ -78,7 +78,7 @@ def on_message(event, say):
         return
 
 
-
+'''
 # Welcome new members
 @app.event("member_joined_channel")
 def welcome_new_member(event, say):
@@ -94,7 +94,7 @@ def welcome_new_member(event, say):
         ),
         channel=channel
     )
-
+'''
 
 
 if __name__ == "__main__":
