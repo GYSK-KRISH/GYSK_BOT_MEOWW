@@ -54,7 +54,7 @@ def on_message(event, say):
         return
 
     #hello
-    if any(word in lcase for word in GREETING_WORDS):
+    if lcase.strip().rstrip("!.,?") in GREETING_WORDS:
         say(
             text=f"MEOWWW :cat-heart: Hello <@{user}>!",
             thread_ts=thread
