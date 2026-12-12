@@ -1,5 +1,6 @@
 import os
-import random 
+import random
+import re 
 from dotenv import load_dotenv
 from slack_bolt import App
 from slack_bolt.adapter.socket_mode import SocketModeHandler
@@ -12,8 +13,8 @@ app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 
 ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7"]
 HELP_ID = "C0CKR2D2M6D"
-GREETING_WORDS = ["hi", "hello", "hey", "hii", "heyy","hiii", "helloo", "hi everyone","eloo","eloooo","elooo","elloo","elloooo","ellooo","hello everyone", "good morning","good afternoon", "good evening" ,"gn","gn","good night","gmmm","gmm"]
-MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww",]
+GREETING_WORDS = ["hi", "hello", "hey", "hii", "heyy","hiii", "helloo", "hi everyone","eloo","eloooo","elooo","elloo","elloooo","ellooo","hello everyone"]
+MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww", "good morning","good afternoon", "good evening" ,"gn","gnnn","gnn","good night","gmm","gmmm"]
 HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
 BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf"]
 
@@ -54,7 +55,7 @@ def on_message(event, say):
         return
 
     #hello
-    if lcase.strip().rstrip("!.,?") in GREETING_WORDS:
+    if lcase.strip("!.,?") in GREETING_WORDS:
         say(
             text=f"MEOWWW :cat-heart: Hello <@{user}>!",
             thread_ts=thread
