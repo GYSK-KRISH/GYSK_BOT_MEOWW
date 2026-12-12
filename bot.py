@@ -11,10 +11,11 @@ load_dotenv()
 app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 
 ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7"]
-GREETING_WORDS = ["hi", "hello", "hey", "hii", "heyy","hiii", "helloo", "hi everyone","eloo","eloooo","elooo","hello everyone", "good morning","good afternoon", "good evening" ,"gn","gn","good night","gmmm","gmm"]
+HELP_ID = "C0CKR2D2M6D"
+GREETING_WORDS = ["hi", "hello", "hey", "hii", "heyy","hiii", "helloo", "hi everyone","eloo","eloooo","elooo","elloo","elloooo","ellooo","hello everyone", "good morning","good afternoon", "good evening" ,"gn","gn","good night","gmmm","gmm"]
 MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww",]
 HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
-BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole"]
+BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf"]
 
 #mention 
 @app.event("message")
@@ -63,7 +64,7 @@ def on_message(event, say):
     #help
     if any(word in lcase for word in HELP_WORDS):
         say(
-            text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in #hackmalayas-help if not need any help then you can cat meowww :cat-heart: ",
+            text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in <#{HELP_ID}> if not need any help then you can cat meowww :cat-heart: ",
             thread_ts=thread
         )
         return
@@ -75,6 +76,25 @@ def on_message(event, say):
             thread_ts=thread
         )
         return
+
+
+
+# Welcome new members
+@app.event("member_joined_channel")
+def welcome_new_member(event, say):
+
+    user = event.get("user")
+    channel = event.get("channel")
+
+    if not user or not channel:
+        return
+
+    say(
+        text=(f"MEOWWW :cat-heart: everyone, welcome  <@{user}> to hackmalayas! :cat-heart:"
+        ),
+        channel=channel
+    )
+
 
 
 if __name__ == "__main__":
