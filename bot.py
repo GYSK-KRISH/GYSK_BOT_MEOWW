@@ -26,7 +26,7 @@ def reply_limit(user, thread):
     key= (user, thread)
 
     count = THREAD_REPLY_COUNT.get(key, 0)
-    if count >= 10:
+    if count >= 6:
         return False
     THREAD_REPLY_COUNT[key] = count + 1
     return True
